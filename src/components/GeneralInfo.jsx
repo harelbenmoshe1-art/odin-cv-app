@@ -1,17 +1,12 @@
 import FormSection from './FormSection.jsx'
-
-const fields = [
-  { name: 'name', label: 'Full name:', type: 'text' },
-  { name: 'email', label: 'Email:', type: 'email' },
-  { name: 'phone', label: 'Phone:', type: 'tel' },
-]
+import { generalInfoFields } from '../data/cvFields.js'
 
 function GeneralInfo({ generalInfo, onChange }) {
   return (
     <FormSection
       id="general-info"
       title="General information"
-      fields={fields}
+      fields={generalInfoFields}
       values={generalInfo}
       onChange={onChange}
     />
