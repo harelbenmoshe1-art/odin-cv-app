@@ -1,0 +1,16 @@
+.general-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.general-info h2 {
+  margin: 0;
+}
+
+.general-info__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
