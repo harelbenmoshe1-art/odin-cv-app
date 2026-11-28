@@ -1,15 +1,16 @@
-.general-info {
+.form-section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
+  margin: 2rem 0;
 }
 
-.general-info h2 {
+.form-section h2 {
   margin: 0;
 }
 
-.general-info__field {
+.form-section__field {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

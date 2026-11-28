@@ -3,30 +3,27 @@ import Education from './components/Education.jsx'
 import GeneralInfo from './components/GeneralInfo.jsx'
 
 function App() {
-  const [generalInfo, setGeneralInfo] = useState({
-    name: '',
-    email: '',
-    phone: '',
-  })
-  const [education, setEducation] = useState({
-    school: '',
-    title: '',
-    date: '',
+  const [cvData, setCvData] = useState({
+    generalInfo: {
+      name: '',
+      email: '',
+      phone: '',
+    },
+    education: {
+      school: '',
+      title: '',
+      date: '',
+    },
   })
 
-  function handleGeneralInfoChange(event) {
+  function handleFieldChange(section, event) {
     const { name, value } = event.target
-    setGeneralInfo((currentInfo) => ({
-      ...currentInfo,
-      [name]: value,
-    }))
-  }
-
-  function handleEducationChange(event) {
-    const { name, value } = event.target
-    setEducation((currentEducation) => ({
-      ...currentEducation,
-      [name]: value,
+    setCvData((currentData) => ({
+      ...currentData,
+      [section]: {
+        ...currentData[section],
+        [name]: value,
+      },
     }))
   }
 
@@ -34,10 +31,13 @@ function App() {
     <main>
       <h1>CV Application</h1>
       <GeneralInfo
-        generalInfo={generalInfo}
-        onChange={handleGeneralInfoChange}
+        generalInfo={cvData.generalInfo}
+        onChange={(event) => handleFieldChange('generalInfo', event)}
       />
-      <Education education={education} onChange={handleEducationChange} />
+      <Education
+        education={cvData.education}
+        onChange={(event) => handleFieldChange('education', event)}
+      />
     </main>
   )
 }
