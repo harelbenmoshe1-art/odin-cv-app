@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Education from './components/Education.jsx'
+import Experience from './components/Experience.jsx'
 import GeneralInfo from './components/GeneralInfo.jsx'
 
 function App() {
@@ -13,6 +14,13 @@ function App() {
       school: '',
       title: '',
       date: '',
+    },
+    experience: {
+      company: '',
+      position: '',
+      responsibilities: '',
+      startDate: '',
+      endDate: '',
     },
   })
 
@@ -37,6 +45,10 @@ function App() {
       <Education
         education={cvData.education}
         onChange={(event) => handleFieldChange('education', event)}
+      />
+      <Experience
+        experience={cvData.experience}
+        onChange={(event) => handleFieldChange('experience', event)}
       />
     </main>
   )
